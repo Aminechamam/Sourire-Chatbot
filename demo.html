@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sourire — Clinique Dentaire à Tunis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #ccfbf1;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), #14b8a6);
+    display: grid; place-items: center;
+    color: #fff; font-size: 17px;
+  }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14.5px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(13,148,136,0.25);
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,148,136,0.35); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    box-shadow: none;
+  }
+  .btn-ghost:hover { background: var(--surface); box-shadow: none; }
+
+  @media (max-width: 780px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 96px 0 88px;
+    overflow: hidden;
+    background:
+      radial-gradient(1000px 400px at 80% -10%, rgba(20,184,166,0.14), transparent 60%),
+      radial-gradient(700px 350px at 5% 15%, rgba(13,148,136,0.09), transparent 55%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 7px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 57px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    margin: 0 0 20px;
+    font-weight: 800;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--primary), #14b8a6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lead {
+    font-size: 18.5px;
+    color: var(--muted);
+    margin: 0 0 32px;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .stat strong { display: block; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  .hero-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 24px 60px -20px rgba(15,23,42,0.18);
+  }
+  .hero-card h3 { margin: 0 0 4px; font-size: 17px; letter-spacing: -0.01em; }
+  .hero-card > p { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+  .slot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    margin-bottom: 10px;
+    font-size: 14.5px;
+  }
+  .slot-row .time { font-weight: 600; }
+  .badge-free {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 4px 11px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge-taken { color: #94a3b8; font-size: 12px; font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding: 64px 0 56px; }
+    .hero-stats { gap: 28px; }
+  }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 88px 0; }
+  section.block.alt { background: var(--surface); }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 52px; }
+  .section-head h2 {
+    font-size: clamp(28px, 3.6vw, 38px);
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+    font-weight: 800;
+  }
+  .section-head p { color: var(--muted); font-size: 16.5px; margin: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgba(15,23,42,0.2);
+    border-color: #cbd5e1;
+  }
+  .card-icon {
+    width: 46px; height: 46px;
+    border-radius: 13px;
+    background: var(--primary-light);
+    display: grid; place-items: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+  }
+  .card h3 { margin: 0 0 7px; font-size: 17px; letter-spacing: -0.01em; }
+  .card p { margin: 0 0 18px; font-size: 14.5px; color: var(--muted); }
+  .price { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
+  .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+
+  /* ---------- Why us ---------- */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 36px; }
+  .why-item { display: flex; gap: 15px; align-items: flex-start; }
+  .why-item .dot {
+    flex: none;
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: #fff;
+    border: 1px solid var(--border);
+    display: grid; place-items: center;
+    font-size: 17px;
+  }
+  .why-item h4 { margin: 0 0 4px; font-size: 15.5px; }
+  .why-item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* ---------- Testimonial ---------- */
+  .quote {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .quote p {
+    font-size: clamp(20px, 2.6vw, 27px);
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin: 0 0 26px;
+  }
+  .quote .who { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #14b8a6);
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px;
+  }
+  .who-text { text-align: left; }
+  .who-text strong { display: block; font-size: 14.5px; }
+  .who-text span { font-size: 13px; color: var(--muted); }
+
+  /* ---------- CTA ---------- */
+  .cta-band {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    border-radius: 26px;
+    padding: 58px 44px;
+    text-align: center;
+    box-shadow: 0 30px 60px -28px rgba(13,148,136,0.6);
+  }
+  .cta-band h2 { font-size: clamp(26px, 3.4vw, 35px); margin: 0 0 12px; letter-spacing: -0.03em; font-weight: 800; }
+  .cta-band p { margin: 0 0 28px; opacity: 0.9; font-size: 16.5px; }
+  .cta-band .btn { background: #fff; color: var(--primary-dark); box-shadow: none; }
+  .cta-band .btn:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 52px 0 34px;
+    border-top: 1px solid var(--border);
+    margin-top: 88px;
+  }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
+  .foot-col h5 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .foot-col p, .foot-col a { margin: 0 0 7px; font-size: 14.5px; color: var(--ink); text-decoration: none; display: block; }
+  .foot-bottom { font-size: 13px; color: var(--muted); text-align: center; padding-top: 24px; border-top: 1px solid var(--border); }
+
+  /* ---------- Demo notice ---------- */
+  .demo-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    margin: 28px 0 0;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo"><div class="logo-mark">S</div> Sourire</div>
+    <div class="nav-links">
+      <a href="#services">Soins</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn">Prendre rendez-vous</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">✨ Nouveau patient ? Premier bilan offert</div>
+      <h1>Une clinique dentaire <em>qui vous met à l'aise</em>.</h1>
+      <p class="lead">Équipement moderne, équipe attentive et créneaux flexibles — en plein centre de Tunis. Vos dents méritent mieux qu'une salle d'attente interminable.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Réserver une consultation</a>
+        <a href="#services" class="btn btn-ghost">Voir nos tarifs</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>12 ans</strong><span>d'expérience</span></div>
+        <div class="stat"><strong>4 800+</strong><span>patients suivis</span></div>
+        <div class="stat"><strong>4.9/5</strong><span>satisfaction</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Disponibilités aujourd'hui</h3>
+      <p>Mercredi 12 août</p>
+      <div class="slot-row"><span class="time">09:30</span><span class="badge-free">Libre</span></div>
+      <div class="slot-row"><span class="time">11:00</span><span class="badge-taken">Réservé</span></div>
+      <div class="slot-row"><span class="time">14:15</span><span class="badge-free">Libre</span></div>
+      <div class="slot-row"><span class="time">16:45</span><span class="badge-free">Libre</span></div>
+      <div class="demo-note" style="margin-top:20px">
+        <span>💬</span>
+        <span>Cliquez sur la bulle de chat en bas à droite pour réserver avec l'assistant.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="block alt" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Nos soins</h2>
+      <p>Des tarifs clairs, annoncés à l'avance. Pas de surprise à la fin du rendez-vous.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🪥</div>
+        <h3>Détartrage</h3>
+        <p>Nettoyage complet et polissage, environ 45 minutes.</p>
+        <div class="price">80 <span>TND</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <h3>Blanchiment</h3>
+        <p>Éclaircissement progressif, résultat visible en une séance.</p>
+        <div class="price">250 <span>TND</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🦷</div>
+        <h3>Traitement de carie</h3>
+        <p>Composite couleur dent, indolore sous anesthésie locale.</p>
+        <div class="price">120 <span>TND</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚨</div>
+        <h3>Urgence</h3>
+        <p>Douleur aiguë ? Consultation le jour même quand c'est possible.</p>
+        <div class="price">100 <span>TND</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POURQUOI ===================== -->
+<section class="block" id="pourquoi">
+  <div class="container">
+    <div class="section-head">
+      <h2>Pourquoi nos patients restent</h2>
+      <p>Ce sont les détails qui font qu'on revient sans appréhension.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="dot">🕒</div>
+        <div><h4>Horaires souples</h4><p>Ouvert jusqu'à 18h en semaine et le samedi matin.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="dot">👶</div>
+        <div><h4>Dentiste pédiatrique</h4><p>Consultations enfants les mardis et jeudis.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="dot">💳</div>
+        <div><h4>CNAM & assurances</h4><p>Nous travaillons avec la CNAM et la plupart des assureurs privés.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="dot">🅿️</div>
+        <div><h4>Parking gratuit</h4><p>Places disponibles à l'arrière de la clinique.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AVIS ===================== -->
+<section class="block alt" id="avis">
+  <div class="container quote">
+    <p>« J'évitais le dentiste depuis des années. Ici on m'a expliqué chaque étape avant de commencer — je n'ai pas senti passer le rendez-vous. »</p>
+    <div class="who">
+      <div class="avatar">LB</div>
+      <div class="who-text"><strong>Leïla B.</strong><span>Patiente depuis 2023</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="block" id="contact">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Prêt à prendre rendez-vous ?</h2>
+      <p>Posez votre question à notre assistant — il répond instantanément, 24h/24.</p>
+      <a href="#" class="btn" onclick="document.getElementById('acw-launcher').click(); return false;">💬 Ouvrir le chat</a>
+    </div>
+
+    <div class="demo-note">
+      <span>ℹ️</span>
+      <span><strong>Site de démonstration.</strong> Cette clinique n'existe pas — la page sert uniquement à présenter le widget de chat IA en bas à droite. Essayez de demander les horaires, les tarifs, ou de réserver un créneau.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo" style="margin-bottom:12px"><div class="logo-mark">S</div> Sourire</div>
+        <p style="color:var(--muted);font-size:14px;max-width:260px">Clinique dentaire au centre de Tunis, ouverte depuis 2014.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Adresse</h5>
+        <p>12 Avenue Habib Bourguiba</p>
+        <p>Tunis, Tunisie</p>
+      </div>
+      <div class="foot-col">
+        <h5>Horaires</h5>
+        <p>Lun – Ven : 9h00 – 18h00</p>
+        <p>Samedi : 9h00 – 13h00</p>
+        <p>Dimanche : fermé</p>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="tel:+21671000000">+216 71 000 000</a>
+        <a href="mailto:contact@sourire-demo.tn">contact@sourire-demo.tn</a>
+      </div>
+    </div>
+    <div class="foot-bottom">Site de démonstration créé pour un portfolio — entreprise fictive.</div>
+  </div>
+</footer>
+
+<!-- ===================== WIDGET DE CHAT IA ===================== -->
+<link rel="stylesheet" href="widget/chat-widget.css">
+<script>
+  window.ChatWidgetConfig = {
+    apiBase: "http://localhost:3000",
+    businessName: "Clinique Sourire",
+    greeting: "Bonjour 👋 Je suis l'assistant de la Clinique Sourire. Je peux vous renseigner sur nos horaires, nos tarifs, ou vous aider à prendre rendez-vous.",
+    primaryColor: "#0d9488"
+  };
+</script>
+<script src="widget/chat-widget.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+/* ============================================================
+   AI Chat Widget — modern styles
+   All selectors are prefixed with #acw- so nothing leaks into
+   the client's own site CSS.
+   ============================================================ */
+
+#acw-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--acw-primary, #0d9488);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 26px -6px rgba(15, 23, 42, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999998;
+  transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s;
+  animation: acw-pop 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+#acw-launcher:hover { transform: scale(1.08); box-shadow: 0 12px 32px -6px rgba(15,23,42,0.5); }
+#acw-launcher:active { transform: scale(0.96); }
+#acw-launcher svg { width: 26px; height: 26px; }
+
+/* small pulsing dot to draw the eye on first load */
+#acw-launcher::after {
+  content: '';
+  position: absolute;
+  top: 3px; right: 3px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: #f43f5e;
+  border: 2.5px solid #fff;
+  animation: acw-pulse 2.2s ease-in-out infinite;
+}
+#acw-launcher.acw-seen::after { display: none; }
+
+@keyframes acw-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.75; }
+}
+@keyframes acw-pop {
+  from { transform: scale(0) rotate(-25deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ---------------- Window ---------------- */
+#acw-window {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 372px;
+  max-width: calc(100vw - 32px);
+  height: 560px;
+  max-height: calc(100vh - 150px);
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px -12px rgba(15, 23, 42, 0.3), 0 0 0 1px rgba(15,23,42,0.05);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  z-index: 999999;
+}
+#acw-window.acw-open {
+  display: flex;
+  animation: acw-slide-up 0.28s cubic-bezier(.16,1,.3,1);
+}
+@keyframes acw-slide-up {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------------- Header ---------------- */
+#acw-header {
+  background: linear-gradient(135deg, var(--acw-primary, #0d9488), var(--acw-primary-light, #14b8a6));
+  color: #fff;
+  padding: 17px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#acw-header .acw-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
+#acw-avatar {
+  flex: none;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(4px);
+  display: grid; place-items: center;
+  font-size: 17px;
+}
+#acw-header .acw-name {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#acw-header .acw-sub {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#acw-header .acw-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74,222,128,0.3);
+}
+#acw-close {
+  flex: none;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: background 0.15s;
+}
+#acw-close:hover { background: rgba(255,255,255,0.28); }
+
+/* ---------------- Messages ---------------- */
+#acw-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+#acw-messages::-webkit-scrollbar { width: 6px; }
+#acw-messages::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+#acw-messages::-webkit-scrollbar-track { background: transparent; }
+
+.acw-msg {
+  max-width: 84%;
+  padding: 11px 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  animation: acw-msg-in 0.25s cubic-bezier(.16,1,.3,1);
+}
+@keyframes acw-msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.acw-msg.acw-bot {
+  align-self: flex-start;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 16px 16px 16px 5px;
+  box-shadow: 0 2px 8px -2px rgba(15,23,42,0.1);
+}
+.acw-msg.acw-user {
+  align-self: flex-end;
+  background: var(--acw-primary, #0d9488);
+  color: #fff;
+  border-radius: 16px 16px 5px 16px;
+  box-shadow: 0 3px 10px -3px rgba(13,148,136,0.5);
+}
+
+/* typing indicator */
+.acw-msg.acw-typing {
+  align-self: flex-start;
+  background: #fff;
+  border-radius: 16px 16px 16px 5px;
+  box-shadow: 0 2px 8px -2px rgba(15,23,42,0.1);
+  display: flex;
+  gap: 4px;
+  padding: 15px;
+}
+.acw-msg.acw-typing i {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  display: block;
+  animation: acw-bounce 1.3s infinite ease-in-out;
+}
+.acw-msg.acw-typing i:nth-child(2) { animation-delay: 0.18s; }
+.acw-msg.acw-typing i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes acw-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* quick-reply chips shown under the greeting */
+#acw-chips { display: flex; flex-wrap: wrap; gap: 7px; align-self: flex-start; max-width: 92%; }
+#acw-chips button {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: var(--acw-primary, #0d9488);
+  border-radius: 100px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+}
+#acw-chips button:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-1px); }
+
+/* ---------------- Lead form ---------------- */
+#acw-book-btn {
+  margin: 0 16px 12px;
+  padding: 11px;
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  color: var(--acw-primary, #0d9488);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+#acw-book-btn:hover { background: #f8fafc; border-color: var(--acw-primary, #0d9488); }
+
+#acw-lead-form {
+  display: none;
+  padding: 16px;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
+  gap: 9px;
+  flex-direction: column;
+}
+#acw-lead-form.acw-open { display: flex; animation: acw-msg-in 0.22s ease; }
+#acw-lead-form input {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#acw-lead-form input:focus {
+  border-color: var(--acw-primary, #0d9488);
+  box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+}
+#acw-lead-form button {
+  background: var(--acw-primary, #0d9488);
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  padding: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+#acw-lead-form button:hover { filter: brightness(1.08); }
+#acw-lead-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+#acw-lead-status { font-size: 12.5px; font-weight: 600; min-height: 16px; }
+
+/* ---------------- Input row ---------------- */
+#acw-input-row {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #e2e8f0;
+  padding: 12px;
+  gap: 9px;
+  background: #fff;
+}
+#acw-input {
+  flex: 1;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 100px;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#acw-input:focus {
+  border-color: var(--acw-primary, #0d9488);
+  box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+}
+#acw-send {
+  flex: none;
+  background: var(--acw-primary, #0d9488);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 42px; height: 42px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s, filter 0.15s;
+}
+#acw-send:hover { transform: scale(1.06); filter: brightness(1.08); }
+#acw-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+#acw-send svg { width: 18px; height: 18px; }
+
+#acw-footer-note {
+  text-align: center;
+  font-size: 10.5px;
+  color: #94a3b8;
+  padding: 0 0 9px;
+  background: #fff;
+}
+
+/* ---------------- Mobile ---------------- */
+@media (max-width: 460px) {
+  #acw-window {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    bottom: 0;
+    right: 0;
+    border-radius: 0;
+  }
+  #acw-launcher { bottom: 18px; right: 18px; }
+}

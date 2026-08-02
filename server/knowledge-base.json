@@ -1,0 +1,21 @@
+{
+  "businessName": "Clinique Sourire",
+  "language": "français",
+  "address": "12 Avenue Habib Bourguiba, Tunis",
+  "hours": "Lundi à vendredi 9h00-18h00, samedi 9h00-13h00, fermé le dimanche",
+  "phone": "+216 71 000 000",
+  "email": "contact@sourire-demo.tn",
+  "services": [
+    { "name": "Détartrage", "price": "80 TND", "duration": "environ 45 minutes" },
+    { "name": "Blanchiment dentaire", "price": "250 TND", "duration": "une séance" },
+    { "name": "Traitement de carie", "price": "120 TND", "duration": "environ 1 heure" },
+    { "name": "Consultation d'urgence", "price": "100 TND", "duration": "variable" }
+  ],
+  "faqs": [
+    { "q": "Acceptez-vous les patients sans rendez-vous ?", "a": "Uniquement pour les urgences. Pour les soins classiques, il faut réserver à l'avance." },
+    { "q": "Acceptez-vous les assurances ?", "a": "Oui, nous travaillons avec la CNAM et la plupart des assureurs privés." },
+    { "q": "Y a-t-il un parking ?", "a": "Oui, un parking gratuit est disponible à l'arrière de la clinique." },
+    { "q": "Soignez-vous les enfants ?", "a": "Oui, une dentiste pédiatrique reçoit les mardis et jeudis." },
+    { "q": "Le premier rendez-vous est-il payant ?", "a": "Le premier bilan est offert pour les nouveaux patients." }
+  ]
+}

@@ -1,0 +1,5 @@
+node_modules/
+.env
+leads.json
+out.log
+out2.log
